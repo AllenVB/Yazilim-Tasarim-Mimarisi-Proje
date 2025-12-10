@@ -1,40 +1,46 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Proje Yönetim Sistemi</title>
     <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
 </head>
+
 <body>
     <div class="container">
+        <!-- Login Screen -->
         <div class="login-container" id="loginScreen">
             <h1>🚀 Proje Yönetimi</h1>
             <p>Hesabınıza giriş yapın</p>
-            
+
             <form id="loginForm">
                 <div class="form-group">
                     <label>Email</label>
                     <input type="email" id="loginEmail" required>
                 </div>
-                
+
                 <div class="form-group">
                     <label>Şifre</label>
                     <input type="password" id="loginPassword" required>
                 </div>
-                
+
                 <button type="submit" class="btn">Giriş Yap</button>
             </form>
-            
+
             <div class="switch-form">
-                <p>Hesabınız yok mu? <a href="#" onclick="showRegisterForm(); return false;">Kayıt Ol</a></p>
+                <p>Hesabınız yok mu? <a onclick="showRegisterForm()">Kayıt Ol</a></p>
+                <p><a onclick="showForgotPasswordForm()">Şifremi Unuttum</a></p>
             </div>
         </div>
 
+        <!-- Register Screen -->
         <div class="login-container" id="registerScreen" style="display: none;">
             <h1>🚀 Proje Yönetimi</h1>
             <p>Yeni hesap oluşturun</p>
-            
+
             <form id="registerForm">
                 <div class="form-row">
                     <div class="form-group">
@@ -46,17 +52,17 @@
                         <input type="text" id="registerLastName" required>
                     </div>
                 </div>
-                
+
                 <div class="form-group">
                     <label>Email</label>
                     <input type="email" id="registerEmail" required>
                 </div>
-                
+
                 <div class="form-group">
                     <label>Şifre</label>
                     <input type="password" id="registerPassword" required minlength="6">
                 </div>
-                
+
                 <div class="form-group">
                     <label>Unvan</label>
                     <select id="registerTitle" required>
@@ -68,20 +74,60 @@
                         <option value="QA Engineer">QA Engineer</option>
                     </select>
                 </div>
-                
+
                 <div class="form-group">
-                    <label>Telefon (Opsiyonel)</label>
-                    <input type="tel" id="registerPhone">
+                    <label>Telefon</label>
+                    <input type="tel" id="registerPhone" required>
                 </div>
-                
+
                 <button type="submit" class="btn">Kayıt Ol</button>
             </form>
-            
+
             <div class="switch-form">
-                <p>Zaten hesabınız var mı? <a href="#" onclick="showLoginForm(); return false;">Giriş Yap</a></p>
+                <p>Zaten hesabınız var mı? <a onclick="showLoginForm()">Giriş Yap</a></p>
             </div>
         </div>
 
+        <!-- Forgot Password Screen -->
+        <div class="login-container" id="forgotPasswordScreen" style="display: none;">
+            <h1>🔒 Şifre Sıfırlama</h1>
+            <p>Email adresinizi girin</p>
+
+            <form id="forgotPasswordForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="forgotEmail" required>
+                </div>
+
+                <button type="submit" class="btn">Şifre Sıfırla</button>
+            </form>
+
+            <div class="switch-form">
+                <p><a onclick="showLoginForm()">Giriş Sayfasına Dön</a></p>
+            </div>
+        </div>
+
+        <!-- Reset Password Screen -->
+        <div class="login-container" id="resetPasswordScreen" style="display: none;">
+            <h1>🔒 Yeni Şifre Belirle</h1>
+            <p>Yeni şifrenizi girin</p>
+
+            <form id="resetPasswordForm">
+                <div class="form-group">
+                    <label>Yeni Şifre</label>
+                    <input type="password" id="newPassword" required minlength="6">
+                </div>
+
+                <div class="form-group">
+                    <label>Yeni Şifre (Tekrar)</label>
+                    <input type="password" id="confirmPassword" required minlength="6">
+                </div>
+
+                <button type="submit" class="btn">Şifreyi Kaydet</button>
+            </form>
+        </div>
+
+        <!-- Main Dashboard -->
         <div class="dashboard" id="mainDashboard">
             <div class="dashboard-header">
                 <div>
@@ -96,7 +142,7 @@
                     <button class="btn-logout" onclick="logout()">Çıkış</button>
                 </div>
             </div>
-            
+
             <div class="dashboard-content">
                 <div class="sidebar">
                     <div class="menu-item active" onclick="showSection('dashboard')">
@@ -111,12 +157,16 @@
                     <div class="menu-item" onclick="showSection('activities')">
                         <span>📝</span> Aktiviteler
                     </div>
-                    <div class="menu-item" onclick="showSection('users')">
+                    <div class="menu-item" onclick="showSection('users')" id="usersMenuItem">
                         <span>👥</span> Kullanıcılar
                     </div>
+                    <div class="menu-item" onclick="showSection('profile')">
+                        <span>👤</span> Profilim
+                    </div>
                 </div>
-                
+
                 <div class="main-content">
+                    <!-- Dashboard Section -->
                     <div class="section active" id="dashboard">
                         <h2>Dashboard</h2>
                         <div class="stats-grid">
@@ -146,35 +196,94 @@
                         <div class="timeline" id="recentActivities"></div>
                     </div>
 
+                    <!-- Projects Section -->
                     <div class="section" id="projects">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
                             <h2 style="margin: 0;">Projeler</h2>
-                            <button class="btn btn-small" onclick="openProjectModal()">+ Yeni Proje</button>
+                            <button class="btn btn-small" id="newProjectBtn" onclick="openProjectModal()">+ Yeni
+                                Proje</button>
                         </div>
                         <div class="cards-grid" id="projectsList"></div>
                     </div>
 
+                    <!-- Tasks Section -->
                     <div class="section" id="tasks">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
                             <h2 style="margin: 0;">Görevler</h2>
-                            <button class="btn btn-small" onclick="openTaskModal()">+ Yeni Görev</button>
+                            <button class="btn btn-small" id="newTaskBtn" onclick="openTaskModal()">+ Yeni
+                                Görev</button>
                         </div>
                         <div class="cards-grid" id="tasksList"></div>
                     </div>
 
+                    <!-- Activities Section -->
                     <div class="section" id="activities">
                         <h2>Tüm Aktiviteler</h2>
                         <div class="timeline" id="activitiesList"></div>
                     </div>
 
+                    <!-- Users Section -->
                     <div class="section" id="users">
-                        <h2>Kullanıcılar</h2>
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                            <h2 style="margin: 0;">Kullanıcılar</h2>
+                            <button class="btn btn-small" onclick="openAddUserModal()">+ Yeni Kullanıcı</button>
+                        </div>
                         <div id="usersList"></div>
+                    </div>
+
+                    <!-- Profile Section -->
+                    <div class="section" id="profile">
+                        <h2>Profilim</h2>
+                        <div style="max-width: 600px;">
+                            <form id="profileForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Ad</label>
+                                        <input type="text" id="profileFirstName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Soyad</label>
+                                        <input type="text" id="profileLastName" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" id="profileEmail" readonly style="background: #f0f0f0;">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Unvan</label>
+                                    <input type="text" id="profileTitle" readonly style="background: #f0f0f0;">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Telefon</label>
+                                    <input type="tel" id="profilePhone" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Mevcut Şifre</label>
+                                    <input type="password" id="profileCurrentPassword">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Yeni Şifre (Opsiyonel)</label>
+                                    <input type="password" id="profileNewPassword" minlength="6">
+                                </div>
+
+                                <button type="submit" class="btn">Profili Güncelle</button>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
+        <!-- Notification Panel -->
         <div class="notification-panel" id="notificationPanel">
             <div class="notification-header">
                 <h3>Bildirimler</h3>
@@ -183,6 +292,7 @@
             <div class="notification-list" id="notificationList"></div>
         </div>
 
+        <!-- Project Modal -->
         <div class="modal" id="projectModal">
             <div class="modal-content">
                 <div class="modal-header">
@@ -217,6 +327,7 @@
             </div>
         </div>
 
+        <!-- Task Modal -->
         <div class="modal" id="taskModal">
             <div class="modal-content">
                 <div class="modal-header">
@@ -259,8 +370,66 @@
                 </form>
             </div>
         </div>
-    </div>
 
-    <script src="script.js"></script>
-</body>
-</html>
+        <!-- Add User Modal -->
+        <div class="modal" id="addUserModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Yeni Kullanıcı Ekle</h2>
+                    <button class="modal-close" onclick="closeAddUserModal()">×</button>
+                </div>
+                <form id="addUserForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Ad</label>
+                            <input type="text" id="addUserFirstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Soyad</label>
+                            <input type="text" id="addUserLastName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="addUserEmail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Şifre</label>
+                        <input type="password" id="addUserPassword" required minlength="6">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Unvan</label>
+                        <select id="addUserTitle" required>
+                            <option value="">Seçiniz...</option>
+                            <option value="Project Manager">Project Manager</option>
+                            <option value="Developer">Developer</option>
+                            <option value="Analyst">Analyst</option>
+                            <option value="Designer">Designer</option>
+                            <option value="QA Engineer">QA Engineer</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Telefon</label>
+                        <input type="tel" id="addUserPhone" required>
+                    </div>
+
+                    <button type="submit" class="btn">Kullanıcı Ekle</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Task Detail Modal -->
+        <div class="modal" id="taskDetailModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Görev Detayları</h2>
+                    <button class="modal-close" onclick="closeTaskDetailModal()">×</button>
+                </div>
+                <div id="taskDetailContent"></div>
+            </div>
+        </div>
+    </div>
