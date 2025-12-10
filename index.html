@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proje Yönetim Sistemi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-container" id="loginScreen">
+            <h1>🚀 Proje Yönetimi</h1>
+            <p>Hesabınıza giriş yapın</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Şifre</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                
+                <button type="submit" class="btn">Giriş Yap</button>
+            </form>
+            
+            <div class="switch-form">
+                <p>Hesabınız yok mu? <a href="#" onclick="showRegisterForm(); return false;">Kayıt Ol</a></p>
+            </div>
+        </div>
+
+        <div class="login-container" id="registerScreen" style="display: none;">
+            <h1>🚀 Proje Yönetimi</h1>
+            <p>Yeni hesap oluşturun</p>
+            
+            <form id="registerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Ad</label>
+                        <input type="text" id="registerFirstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Soyad</label>
+                        <input type="text" id="registerLastName" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Şifre</label>
+                    <input type="password" id="registerPassword" required minlength="6">
+                </div>
+                
+                <div class="form-group">
+                    <label>Unvan</label>
+                    <select id="registerTitle" required>
+                        <option value="">Seçiniz...</option>
+                        <option value="Project Manager">Project Manager</option>
+                        <option value="Developer">Developer</option>
+                        <option value="Analyst">Analyst</option>
+                        <option value="Designer">Designer</option>
+                        <option value="QA Engineer">QA Engineer</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Telefon (Opsiyonel)</label>
+                    <input type="tel" id="registerPhone">
+                </div>
+                
+                <button type="submit" class="btn">Kayıt Ol</button>
+            </form>
+            
+            <div class="switch-form">
+                <p>Zaten hesabınız var mı? <a href="#" onclick="showLoginForm(); return false;">Giriş Yap</a></p>
+            </div>
+        </div>
+
+        <div class="dashboard" id="mainDashboard">
+            <div class="dashboard-header">
+                <div>
+                    <h1 id="dashboardTitle">Proje Yönetim Paneli</h1>
+                    <p id="userWelcome"></p>
+                </div>
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <div class="notification-badge" onclick="toggleNotificationPanel()">
+                        🔔
+                        <span id="unreadCount">0</span>
+                    </div>
+                    <button class="btn-logout" onclick="logout()">Çıkış</button>
+                </div>
+            </div>
+            
+            <div class="dashboard-content">
+                <div class="sidebar">
+                    <div class="menu-item active" onclick="showSection('dashboard')">
+                        <span>📊</span> Dashboard
+                    </div>
+                    <div class="menu-item" onclick="showSection('projects')">
+                        <span>📁</span> Projeler
+                    </div>
+                    <div class="menu-item" onclick="showSection('tasks')">
+                        <span>✅</span> Görevler
+                    </div>
+                    <div class="menu-item" onclick="showSection('activities')">
+                        <span>📝</span> Aktiviteler
+                    </div>
+                    <div class="menu-item" onclick="showSection('users')">
+                        <span>👥</span> Kullanıcılar
+                    </div>
+                </div>
+                
+                <div class="main-content">
+                    <div class="section active" id="dashboard">
+                        <h2>Dashboard</h2>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div>📁</div>
+                                <div class="stat-value" id="statProjects">0</div>
+                                <div class="stat-label">Toplam Proje</div>
+                            </div>
+                            <div class="stat-card">
+                                <div>✅</div>
+                                <div class="stat-value" id="statTasks">0</div>
+                                <div class="stat-label">Toplam Görev</div>
+                            </div>
+                            <div class="stat-card">
+                                <div>👥</div>
+                                <div class="stat-value" id="statUsers">0</div>
+                                <div class="stat-label">Toplam Kullanıcı</div>
+                            </div>
+                            <div class="stat-card">
+                                <div>📝</div>
+                                <div class="stat-value" id="statActivities">0</div>
+                                <div class="stat-label">Son Aktiviteler</div>
+                            </div>
+                        </div>
+
+                        <h2>Son Aktiviteler</h2>
+                        <div class="timeline" id="recentActivities"></div>
+                    </div>
+
+                    <div class="section" id="projects">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                            <h2 style="margin: 0;">Projeler</h2>
+                            <button class="btn btn-small" onclick="openProjectModal()">+ Yeni Proje</button>
+                        </div>
+                        <div class="cards-grid" id="projectsList"></div>
+                    </div>
+
+                    <div class="section" id="tasks">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                            <h2 style="margin: 0;">Görevler</h2>
+                            <button class="btn btn-small" onclick="openTaskModal()">+ Yeni Görev</button>
+                        </div>
+                        <div class="cards-grid" id="tasksList"></div>
+                    </div>
+
+                    <div class="section" id="activities">
+                        <h2>Tüm Aktiviteler</h2>
+                        <div class="timeline" id="activitiesList"></div>
+                    </div>
+
+                    <div class="section" id="users">
+                        <h2>Kullanıcılar</h2>
+                        <div id="usersList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="notification-panel" id="notificationPanel">
+            <div class="notification-header">
+                <h3>Bildirimler</h3>
+                <button class="notification-close" onclick="toggleNotificationPanel()">×</button>
+            </div>
+            <div class="notification-list" id="notificationList"></div>
+        </div>
+
+        <div class="modal" id="projectModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Yeni Proje Oluştur</h2>
+                    <button class="modal-close" onclick="closeProjectModal()">×</button>
+                </div>
+                <form id="projectForm">
+                    <div class="form-group">
+                        <label>Proje Adı</label>
+                        <input type="text" id="projectName" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Başlangıç Tarihi</label>
+                            <input type="date" id="projectStartDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Bitiş Tarihi</label>
+                            <input type="date" id="projectEndDate" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Proje Yöneticisi</label>
+                        <select id="projectManager" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Açıklama</label>
+                        <textarea id="projectDescription"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Proje Oluştur</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="modal" id="taskModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Yeni Görev Oluştur</h2>
+                    <button class="modal-close" onclick="closeTaskModal()">×</button>
+                </div>
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label>Görev Başlığı</label>
+                        <input type="text" id="taskTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Proje</label>
+                        <select id="taskProject" required></select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Görev Tipi</label>
+                            <select id="taskType" required>
+                                <option value="Bug">Bug</option>
+                                <option value="Feature">Feature</option>
+                                <option value="Improvement">Improvement</option>
+                                <option value="Refactor">Refactor</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Story Point</label>
+                            <input type="number" id="taskStoryPoint" min="1" max="21" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Atanan Kişi</label>
+                        <select id="taskAssignee" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Açıklama</label>
+                        <textarea id="taskDescription"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Görev Oluştur</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
